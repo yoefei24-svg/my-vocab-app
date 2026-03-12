@@ -10,8 +10,8 @@ from openpyxl import load_workbook
 from openpyxl.styles import PatternFill
 
 # ================= 页面配置 =================
-st.set_page_config(page_title="奶酪单词 - 自动抽测系统", page_icon="🧀", layout="wide")
-st.title("🧀 奶酪单词 - 艾宾浩斯抽测批改系统")
+st.set_page_config(page_title="奶酪单词 - 自动抽测系统", page_icon="✏️", layout="wide")
+st.title(" 英译中单词自测 - 艾宾浩斯抽测批改系统")
 st.markdown("无需安装任何软件！上传你的词库和进度，一键生成测试卷与自动批改。")
 
 # ================= 核心算法 =================
@@ -216,4 +216,5 @@ with tab3:
                 report_data.append({"单词": word, "释义": meaning, "连续正确": streak, "状态": status, "下次复习时间": rt})
             
             st.write(f"**总词数**: {len(vocab_dict)} | **🏅 已掌握**: {mastered} | **📖 学习中**: {learning} | **🆕 未测试**: {new_word}")
+
             st.dataframe(pd.DataFrame(report_data))
